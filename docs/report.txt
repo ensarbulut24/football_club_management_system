@@ -1,0 +1,659 @@
+FOOTBALL CLUB FAN AND
+SEASON TICKET
+MANAGEMENT SYSTEM
+Object-Oriented Analysis and Design (Term Project)
+MERT BIYIK
+ENSAR BULUT
+ARDA BİLGİ
+April 21, 2026
+2023510134
+2023510135
+2023510137
+1. Introducton and System Defnton
+1.1. SystemDefnton
+The Comprehensive Football Club Ticketing Fan Management System is a backend
+focused project designed to bring stadium ticketing and fan operations into a fully
+digital environment. It is built using Object Oriented Analysis and Design principles
+and follows a layered N tier architecture.
+The system connects the football club with its fans by managing key processes such as
+user identity verification, season ticket allocation, single-match ticket sales, seat locking
+during high-demand periods, and stadium entry control. Rather than focusing on a user
+interface, the project emphasizes clean, well-structured backend logic that models realworld scenarios in a scalable and maintainable way.
+1.2. System Objectves
+The man goals of ths project are:
+Secure Dgtal Access: Replace traditional physical tickets with a digital solution that
+uses national ID verification to ensure that only authorized individuals can enter the
+stadium.
+Secondary Market Control: Provide a club-managed mechanism that allows season
+ticket holders to transfer their single-match usage rights to other verified fans in a
+secure and controlled manner.
+Transactonal Integrty: Ensure that concurrent ticket purchase requests are handled
+reliably, preventing issues such as multiple users booking the same seat at the same
+time. Architectural Quality: Write the solution in Java with clean code, SOLID
+principles, and proper design patterns inside a clearly defined layered structure.
+2. Problem Statement
+Most older ticketing systems have serious design and operational problems. This
+project tries to solve the following:
+Black Market Scalping: Physical tickets and easily shareable PDFs make it simple for
+people to buy tickets in bulk and resell them at higher prices.
+Season ticket holders don’t always attend every match, which often results in empty
+seats. This not only weakens the overall stadium atmosphere but also leads to missed
+revenue opportunities for the club.
+During high demand matches, such as derbies, existing systems can struggle to handle
+the surge in traffic. This can cause issues like the same seat being booked by multiple
+users, ultimately hurting the fan experience.
+Additionally many clubs lack access to structured, real time data on seat occupancy
+and sales trends. Without these insights it becomes very difficult to implement
+effective strategies like dynamic pricing.
+1.3. Target Audence and System Actors
+Regstered Fan: A regular user who can buy single-match tickets, check the stadium
+layout, and join a waitlist.
+Season Tcket Holder: A user who owns a season pass and can manage their reserved
+seats, including transferring their match rights to other users when needed.
+Club Admnstrator: A staff member responsible for creating match fixtures, adjusting
+ticket prices, and managing overall system settings.
+External API Payment Gateway: A third-party system used for simulated payment
+processing and federation-level compliance checks.
+3. Requrements
+3.1. Functonal Requrements
+UserAuthentcaton:Fansand admins need to log in before they can use the system.
+Fxture and Seat Management: The system should show upcoming matches and
+the current status of each seat (Empty, Sold, or Reserved).
+Tcket / Season Tcket Purchase: Fans should be able to pick a seat and complete
+their purchase for either a single match or a full season.
+Dscount Prcng Logc: The system should automatically apply the right discount
+based on the user type
+Tcket Transfer: Users should be able to transfer their ticket or season pass to
+another registered user after verifying their ID.
+Match Management: Admins should be able to add new matches, set the date and
+time, and define ticket prices.
+Refund Cancellaton: Users should be able to cancel their tickets as long as it's at
+least 24 hours before the match.
+Transacton Hstory: Fans should be able to view their past ticket purchases and
+active season tickets.
+Reportng & Analytcs (Admn): Admins should be able to see total sales and
+stadium occupancy rates for specific matches.
+3.2. Non-Functonal Requrements
+Layered Archtecture: The system must follow a strict four-layer structure
+(Presentation, Application, Domain, and Infrastructure). This ensures that business
+logic and data management are kept completely separate.
+Concurrency & Data Integrty: To prevent double-booking, the system needs a reliable
+locking mechanism. Once a seat is selected for payment, it must be temporarily
+"locked" so no other user can purchase it.
+In-Memory Storage: Since we aren't using an external SQL database for this phase, all
+data will be managed through In-Memory repositories. The system should be able to
+store and retrieve data quickly from RAM.
+Code Scalablty & Patterns: We aim for high code quality by following SOLID
+principles and implementing at least four different design patterns. This will make the
+system easy to extend or modify in the future.
+ System Feedback (Usablty): The application should provide clear and helpful
+feedback. For example, if a payment fails or a ticket transfer is denied due to an invalid
+ID, the user should be told exactly what went wrong.
+Testablty: The backend code should be designed so that core business logic can be
+easily tested using Unit Tests (JUnit). This ensures that new features don't break
+existing ones.
+Use Case 1: Detaled Match Tcket Purchase
+Actor:RegisteredFan Description: The process of a fan selectinga specific match,
+choosing a seat from the stadium map, and completing the payment.
+Pre-condtons: The fan must be logged into the system and have a valid digital
+ID (e.g., Passolig).
+Man Success Scenaro:
+1. Fan browses the "Upcoming Matches" list.
+2. Fan selects a specific match and views the stadium's interactive seat map.
+3. Fan selects an available seat (System locks the seat temporarily).
+4. Fan proceeds to the payment gateway.
+5. Payment is authorized by the Bank/ Payment System.
+6. System generates a unique QR code and assigns the ticket to the fan's
+account.
+Post-condtons: The seat status is updated to "Sold,
+" and the fan
+receives a confirmation notification.
+Case 1
+Use Case 2: Season Tcket Purchase Process
+Actor:RegisteredFan Description: A fan purchases a season-long pass for all home
+matches of a specific team in a specific stand.
+Pre-condtons: Season tickets must be published and open for sale by the
+administrator.
+Man Success Scenaro:
+1. Fan selects the "Season Ticket" category from the menu.
+2. Fan views the interactive stadium map to select and lock an empty seat in the
+desired block.
+3. Fan reviews the digital contract and terms of use.
+4. Fan approves the contract and enters payment details.
+5. System verifies the payment and creates a "Seasonal Digital Pass.
+"
+Alternatve Flow: If the fan already owns a season ticket for the same year, the
+system denies the transaction and displays an "Existing Subscription" error.
+Case 2
+Use Case 3: Tcket Transfer Process
+Actor: Season Ticket Holder / Ticket Owner Description: Allowing a user to transfer
+their right to attend a specific match to another registered fan.
+Case 3
+Pre-condtons: The owner must have an active ticket/season pass for the upcoming
+match. The recipient must be a registered user in the system administrator.
+Man Success Scenaro:
+1. User navigates to "My Tickets" and selects the "Transfer" option for a specific
+match.
+2. User enters the Recipient's National ID (TCKN) or Username.
+3. System administrator validates that the recipient is eligible to receive a ticket.
+4. User confirms the transfer.
+5. System administirator revokes the original owner's QR code and generates a
+new one for the recipient.
+Post-condtons: The original owner loses access to that specific match, and the
+recipient is notified.
+Use Case 4: Defne and Publsh New Match Process
+match to the system and making it available for public sale.
+Case 4
+Actor: System Administrator Description:The administrative process of adding a new
+Man Success Scenaro:
+1. Admin enters match metadata (Teams, Date, Kick-off Time, Venue).
+2. Admin selects the stadium layout and defines category-based pricing (e.g., VIP:
+1000 TL, Standard: 200 TL).
+3. Admin sets the "Sale Start Time" and "Sale End Time.
+"
+4. Admin clicks "Publish.
+"
+Post-condtons: The match becomes visible on the mobile app and website for fans
+to purchase.
+Use Case 5: Tcket Cancellaton and Refund
+Case 5
+Actor:RegisteredFan Description: A user cancels a previously purchased match ticket and
+requests a refund to their original payment method.
+Pre-conditions: The match must not have started yet (cancellations are typically
+allowed up to 24-48 hours before kick-off). The ticket must be in "Active" status.
+Main Success Scenario:
+ 1. Fan goes to "My Tickets" and selects the "Request Refund" option.
+ 2. System checks the "Cancellation Window" (timing policy).
+ 3. System calculates the refund amount (Full or Partial based on policy).
+ 4. Fan confirms the cancellation.
+ 5. System sends a "Refund Request" to the Bank Payment System.
+ 6. Bank/ Payment System confirms the transaction.
+Post-conditions: The fan's QR code is permanently revoked. The seat status is
+changed back to "Available" for public sale.
+1. System Architecture
+1.1. Architectural Overview
+The Football Club Fan and Season Ticket Management System is built upon a strict NTier (Four-Layer) architecture inspired by Domain-Driven Design (DDD) principles.
+Designed using Java, this system aims to completely isolate business logic from data
+management. The system features a modular, scalable, and testable structure in
+accordance with SOLID principles and Object-Oriented Analysis and Design (OOAD)
+standards.
+The system primarily consists of the following four layers:
+Presentation Layer: This is the entry point where the system communicates with the
+external world. It handles HTTP requests from users (Registered Fan, Season Ticket
+Holder) and the System Administrator, performs basic data validation, and directs
+operations to the Application layer.
+Core Components: TicketController, MatchController.
+Application Layer: This layer acts as the system's orchestrator. It does not contain
+business logic itself; instead, it coordinates the Domain and Infrastructure layers to
+fulfill the user's Use Cases, such as ticket purchases, refunds, and match
+management.
+Core Components: TicketPurchaseService, SeasonTicketService,
+TransferService.
+Domain Layer (Core Business Logic Layer): This is the heart of the system. It
+consists of pure Java classes that are independent of any external technology,
+frameworks, or databases. All critical business rules—including ticket cancellation
+windows, discount logic, and stadium seat status management—are defined here.
+Core Components: User, Ticket, Match, Seat, SeasonPass (Entities).
+Infrastructure Layer: This is the lowest layer, providing data persistence and
+communication with external services. Following the requirements of the project's
+current phase, data is managed through high-speed In-Memory repositories on RAM
+rather than an external SQL database. This layer also handles communication with
+the Bank/Payment system API.
+Core Components: InMemoryTicketRepository, InMemorySeatRepository,
+PaymentGatewayAPI.
+1.2. Key System Mechanisms
+Concurrency & Locking Mechanism: To prevent "Double-Booking" (the
+simultaneous sale of the same seat to multiple users) during high-demand matches,
+the system employs a specialized locking mechanism. When a user selects a seat and
+proceeds to payment, the status of that Seat object is temporarily set to "Locked"
+within the Infrastructure layer. If the payment is authorized, the status updates to
+"Sold"; otherwise, it reverts to "Available".
+External API Integration: The system integrates with an External API Payment
+Gateway for processing single-match and season ticket transactions (including 3D
+Secure). Identity verification processes, such as National ID checks, are also
+simulated through these external integrations.
+1.3. Component Interaction Flow
+A user's ticket purchase request follows this execution path:
+1.When a user selects a seat via the interface, the request reaches the TicketController
+in the Presentation Layer.
+2.The Controller forwards the request to the TicketPurchaseService in the Application
+Layer.
+3.The Service utilizes the InMemorySeatRepository in the Infrastructure Layer to
+verify seat availability and apply a temporary lock.
+4.The system then initiates the payment transaction via the external API.
+5.Upon receiving payment authorization, a Ticket object is instantiated in the Domain
+Layer, a unique QR code is generated, and the record is permanently saved to the InMemory storage.
+2.Class Diagram
+The updated Class Diagram illustrates the complete static structure of the system, strictly
+organized into conceptual packages representing the N-Tier architecture (Presentation,
+Application, Domain, and Infrastructure). This design adheres to Object-Oriented
+Programming (OOP) and Dependency Inversion principles.
+2.1. Domain Layer (Entities & Actors)
+This core package encapsulates the pure business logic, actors, and state definitions. It
+has no external dependencies.
+User Hierarchy (Inheritance):
+User: The abstract base class containing common attributes (userId,
+nationalId_TCKN) and authentication methods.
+RegisteredFan: Inherits from User. Represents standard users who can own
+multiple Ticket objects (1-to-many relationship) and request refunds.
+SeasonTicketHolder: Inherits from RegisteredFan, adding the specific right to
+transfer match access via transferTicketRight().
+SystemAdmin: Inherits from User and handles administrative tasks like
+createMatch().
+Core Domain Objects (Composition & Associations):
+Match & Seat: A Match holds a strong composition relationship with the Seat
+class, meaning one match contains multiple (many) seats. The Seat class securely
+manages its own state using the lock() and markAsSold() methods.
+Ticket & SeasonPass: A Ticket represents a single entry right (containing
+generateDynamicQR()) and maintains an explicit association to reserve exactly
+one Seat. A SeasonPass represents a long-term right and, as modeled, maintains
+an association to reserve multiple (many) Seats.
+2.2. Enums (State Management)
+To maintain data integrity and prevent double-booking anomalies, entity states are strictly
+restricted using Enumerations:
+SeatStatus: Limits seat availability to EMPTY, LOCKED, or SOLD.
+TicketStatus: Tracks the ticket lifecycle as ACTIVE, USED, or CANCELLED.
+2.3. Presentation Layer (Controllers)
+This layer acts as the entry point for user interactions.
+TicketController & MatchController: These classes handle incoming HTTP
+requests (e.g., purchaseTicket, getUpcomingMatches). They do not contain business
+logic; instead, they route the requests to the appropriate Application services using
+dependency associations (dashed arrows).
+2.4. Application Layer (Services)
+This layer orchestrates the system's Use Cases.
+Service Classes: The diagram defines specific services for each core process:
+TicketPurchaseService, SeasonTicketService, RefundService, and
+TicketTransferService. These orchestrators coordinate the flow between the Domain
+entities and the Infrastructure layer.
+2.5. Infrastructure Layer (Persistence & APIs)
+The bottommost layer handles data storage and external communications.
+In-Memory Repositories: To satisfy the phase requirements, data persistence is
+handled by InMemoryUserRepository, InMemoryTicketRepository, and
+InMemorySeatRepository, providing fast, RAM-based CRUD operations (e.g.,
+save(), findById()).
+External Integration: The PaymentGatewayAPI handles financial operations,
+exposing methods like authorize3DSecure() and processRefund() to the Application
+services.
+Figure 1: Class Diagram
+3.Sequence Diagrams
+3.1 Match Ticket Purchase Process
+This sequence diagram illustrates the step-by-step dynamic behavior of the system when a
+RegisteredFan attempts to purchase a match ticket. The workflow strictly adheres to the
+N-Tier layered architecture, ensuring a clear separation of concerns across the
+Presentation, Application, Domain, and Infrastructure layers.
+1. Request Initiation (Presentation to Application):
+The process begins when the RegisteredFan initiates the purchaseTicket(matchId, seatId,
+paymentData) method via the TicketController (Presentation Layer). The controller
+immediately delegates the business logic to the TicketPurchaseService by calling
+processPurchase(...).
+2. Entity Retrieval and Concurrency Control (Domain Lock):
+To prevent double-booking, the TicketPurchaseService fetches the corresponding seat via
+InMemorySeatRepository.findById(seatId). The service then strictly enforces the core
+business rule by invoking the domain method lock(minutes: 5) on the Seat entity. To
+maintain consistency between the domain state and the persistence layer, the
+infrastructure method updateStatus(seatId, SeatStatus.LOCKED) is immediately executed
+on the repository.
+3. Payment Processing and Finalization (Success Flow):
+The service attempts to validate the transaction by calling
+authorize3DSecure(paymentData) on the external PaymentGatewayAPI.
+If the API returns boolean (true), the system proceeds to finalize the sale.
+The domain entity state is permanently updated via Seat.markAsSold(), and the
+infrastructure is synchronized using updateStatus(seatId, SeatStatus.SOLD).
+A new Ticket domain entity is instantiated, and its generateDynamicQR() method is
+executed to create a secure access code.
+The newly generated ticket is persisted via InMemoryTicketRepository.save(ticket).
+Finally, the service returns the ticket to the controller, which sends a successful
+Response back to the fan.
+4. Rollback Mechanism (Alternative Flow):
+The diagram includes a critical alternative flow (alt Payment Failed) to handle
+unsuccessful transactions. If the PaymentGatewayAPI returns boolean (false), the
+system guarantees inventory integrity by executing a rollback mechanism. The service
+explicitly releases the held seat by calling updateStatus(seatId, SeatStatus.EMPTY) on
+the repository. The controller subsequently returns a failed Response to the user,
+ensuring the seat is immediately available for other fans.
+Figure 2: Match Ticket Purchase Process Sequence Diagram
+3.2 Season Ticket Purchase Process
+This sequence diagram illustrates the complete workflow of a RegisteredFan purchasing a
+season-long pass (SeasonPass). The diagram explicitly demonstrates the strict adherence
+to the N-Tier layered architecture (Presentation, Application, Domain, and Infrastructure)
+and the precise handling of business rules and external integrations.
+1. Request Initiation (Presentation to Application):
+The workflow begins when the RegisteredFan submits a request via the
+purchaseSeasonTicket(seasonYear, seatId, paymentData) method in the TicketController
+(Presentation Layer). The controller acts strictly as a router and delegates the complex
+orchestration to the SeasonTicketService by invoking processSeasonPurchase(...).
+2. Concurrency Control and State Persistence (Domain & Infrastructure):
+To ensure transactional integrity and prevent double-booking, the service retrieves the
+seat via InMemorySeatRepository.findById(seatId).
+Core Domain Rule: The service invokes the domain logic lock(minutes: 5) directly on the
+Seat entity to establish a temporary hold.
+Persist Lock State: To synchronize the domain state with the persistence layer, the
+infrastructure method updateStatus(seatId, SeatStatus.LOCKED) is immediately
+executed, making the seat temporarily unavailable to other concurrent users.
+3. External API Verification and Finalization (Success Flow):
+The service attempts to validate the payment by calling authorize3DSecure(paymentData)
+on the PaymentGatewayAPI.
+If the API returns boolean (true), the system proceeds to finalize the states. The domain
+entity is permanently updated via Seat.markAsSold(), and this change is persisted via
+updateStatus(seatId, SeatStatus.SOLD).
+Following the state updates, the service instantiates a new domain entity using new
+SeasonPass().
+The service strictly returns this seasonPass object to the controller, which subsequently
+maps it into a successful Response object delivered to the user.
+4. Rollback Mechanism (Alternative Flow):
+The sequence includes a critical alternative flow (alt Payment Failed) to manage declined
+transactions or timeouts. If the PaymentGatewayAPI returns boolean (false), the system
+guarantees inventory accuracy by initiating a rollback. The service releases the seat back
+to the public pool by executing updateStatus(seatId, SeatStatus.EMPTY). The service
+then returns an Exception / null to the controller, which outputs a failed Response to the
+fan, ensuring robust error handling.
+Figure 3: Season Ticket Purchase Process Sequence Diagram
+3.3 Ticket Transfer Process
+This sequence diagram illustrates the workflow of a SeasonTicketHolder transferring their
+single-match entry right to another registered user. The diagram highlights the system's
+strict adherence to Domain-Driven Design (DDD) principles and the clean separation of
+concerns across the N-Tier architecture.
+1. Request Initiation and Validation (Presentation to Application):
+The process originates when the SeasonTicketHolder submits a transfer request via the
+requestTransfer(matchId, recipientTckn) method in the TicketController. The controller
+routes this request to the TicketTransferService by invoking processTransfer(ownerId,
+matchId, recipientTckn). To ensure both parties are valid, the service queries the
+InMemoryUserRepository using findByTckn(recipientTckn) to fetch the recipient
+(RegisteredFan) and findById(ownerId) to fetch the ticket owner.
+2. Core Business Logic Delegation (Rich Domain Model):
+Instead of executing the business logic within the service layer (which would create an
+anemic domain model), the TicketTransferService delegates the core transfer mechanism
+directly to the domain entity. It invokes the exact domain method
+transferTicketRight(matchId, recipientTckn) on the SeasonTicketHolder entity
+(HolderEntity).
+3. State Mutation and Entity Instantiation (Domain Layer):
+Within the domain layer, the HolderEntity orchestrates the transfer through two
+critical steps:
+Revocation: It explicitly updates the state of the OldTicket to
+TicketStatus.CANCELLED, utilizing the domain enumeration to ensure data
+integrity.
+Issuance: It instantiates a new Ticket() for the recipient and immediately executes the
+generateDynamicQR() method to assign a secure, unique access code. The entity then
+returns boolean (true) to the service, signaling that the domain rules were successfully
+applied.
+Presentation Layer Application Layer Domain Layer Infrastructure Layer
+SeasonTicketHolder
+SeasonTicketHolder
+TicketController
+TicketController
+TicketTransferService
+TicketTransferService
+owner: SeasonTicketHolder
+owner: SeasonTicketHolder
+oldTicket: Ticket
+oldTicket: Ticket newTicket: Ticket
+InMemoryUserRepository
+InMemoryUserRepository
+InMemoryTicketRepository
+InMemoryTicketRepository
+1
+requestTransfer(matchId,
+recipientTckn)
+2
+processTransfer(ownerId,
+matchId,
+recipientTckn)
+3 findByTckn(recipientTckn)
+4 User (RegisteredFan)
+5 findById(ownerId)
+6
+User
+(SeasonTicketHolder)
+Exact Method from Domain Layer
+7
+transferTicketRight(matchId,
+recipientTckn)
+8
+status =
+TicketStatus.CANCELLED
+9 void
+1 0 new Ticket() newTicket: Ticket
+1 1 generateDynamicQR()
+1 2 newTicket initialized
+1 3 boolean (true)
+1 4 save(oldTicket)
+1 5 save(newTicket)
+1 6 boolean (true)
+1 7 Response (Success)
+4. Data Persistence and Finalization (Infrastructure & Presentation):
+Upon receiving a successful boolean return from the domain layer, the
+TicketTransferService interacts with the InMemoryTicketRepository to persist the state
+changes. It sequentially calls save(oldTicket) to record the cancellation and
+save(newTicket) to store the newly generated ticket. Finally, the service returns boolean
+(true) to the TicketController, which wraps the result into a Response (Success) object
+and delivers it to the fan.
+Figure 4: Ticket Transfer Process Sequence Diagram
+3.4 Ticket Cancellation and Refund Process
+This sequence diagram illustrates the comprehensive workflow for the ticket cancellation
+and refund process. It vividly demonstrates the system's strict enforcement of business
+policies within the N-Tier layered architecture, placing a strong emphasis on the
+delegation of core rules to the Domain Layer.
+1.Request Initiation and Data Retrieval
+The process is triggered when a RegisteredFan submits a request via the
+cancelTicket(ticketId) method in the TicketController (Presentation Layer). The
+controller acts solely as a routing mechanism, delegating the complex operation to the
+RefundService within the Application Layer by calling processRefund(ticketId). Before
+evaluating any business logic, the service interacts with the Infrastructure Layer to gather
+the required context. It fetches the ticket details utilizing
+InMemoryTicketRepository.findById(ticketId) and subsequently retrieves the associated
+user profile via InMemoryUserRepository.findById(ticket.userId).
+2.Core Domain Logic Validation (The 24-Hour Policy)
+A critical engineering aspect of this design is its strict adherence to Domain-Driven
+Design (DDD) principles. Instead of the application service evaluating the cancellation
+policy (which would lead to an anemic domain model), the rule validation is delegated
+directly to the domain entity. The service invokes the requestRefund(ticketId) method on
+the RegisteredFan entity. This method encapsulates the vital business rule ensuring that
+cancellations are only authorized at least 24 hours prior to the match, returning a boolean
+result to dictate the subsequent execution path.
+3.State Mutation and External Integration (Refund Approved Flow)
+If the domain entity evaluates the condition successfully and returns boolean (true), the
+system proceeds with the cancellation. The service first integrates with the external
+financial system by invoking processRefund(transactionId) on the PaymentGatewayAPI.
+Upon receiving a successful validation from the API, the system updates the domain
+entity by explicitly setting its state to the TicketStatus.CANCELLED enumeration.
+4.Data Persistence and Inventory Release
+Following the domain state mutation, the changes are persisted to the database using
+InMemoryTicketRepository.save(ticket). Concurrently, the system must maintain the
+accuracy of the stadium inventory. To achieve this, the service calls the infrastructure
+method updateStatus(ticket.seatId, SeatStatus.EMPTY) on the InMemorySeatRepository.
+This explicitly releases the previously occupied seat back to the public pool. Ultimately,
+the controller wraps the successful boolean return from the service into a Response
+(Success) object delivered to the user.
+5.Alternative Flow (Refund Denied)
+The diagram also models the system's resilience against invalid requests via an alternative
+flow block. In cases where the 24-hour policy is violated, the domain entity returns
+boolean (false). The system immediately halts the transaction. The service relays this
+negative boolean back to the controller, which subsequently issues a failed Response
+indicating a policy violation. This guarantees that unauthorized late cancellations are
+safely intercepted without mutating any database states.
+Figure 5: Ticket Cancellation and Refund Process Sequence Diagram
+4.Statechart Diagrams
+4.1 Seat Lifecycle
+This statechart diagram maps the complete lifecycle of a Seat entity, strictly enforcing
+the data integrity dictated by the SeatStatus enumeration. It highlights the seamless
+synchronization between Domain Layer business logic and Infrastructure Layer
+persistence.
+1.Initialization and Availability
+The lifecycle begins when the SystemAdmin invokes the createMatch(metadata) method.
+All associated seats are immediately instantiated in the default SeatStatus.EMPTY state,
+making them fully available for public sale.
+2.Concurrency Control and Locking
+When a user initiates checkout, the seat transitions to the SeatStatus.LOCKED state to
+prevent concurrency anomalies like double-booking. This requires a coordinated duallayer update: the system invokes the domain-level lock(minutes) method, immediately
+followed by the infrastructure-level updateStatus(id, SeatStatus.LOCKED) to persist the
+temporary hold.
+3.Transaction Finalization
+Upon successful payment authorization, the seat transitions to the SeatStatus.SOLD
+state. The domain entity executes markAsSold() to finalize the business state, while the
+repository simultaneously executes updateStatus(id, SeatStatus.SOLD) to permanently
+secure the inventory record.
+4.State Reversion and Rollback
+To prevent inventory loss, the system defines two reversion pathways back to the
+SeatStatus.EMPTY state. A seat reverts from LOCKED if a transaction is declined
+([Payment Failed]), and it reverts from SOLD if a user successfully cancels a ticket
+([Refund Approved]). In both rollback scenarios, the infrastructure method
+updateStatus(id, SeatStatus.EMPTY) is executed to reliably release the seat back to the
+public pool.
+4.2 Ticket Lifecycle
+This statechart diagram tracks the complete lifecycle of a Ticket entity, strictly enforcing
+the data integrity dictated by the TicketStatus enumeration. It illustrates how the ticket's
+state is manipulated by distinct actors and core domain business rules.
+1.Instantiation and Activation
+The lifecycle initiates when a new Ticket() object is instantiated following a successful
+transaction. The ticket immediately transitions into the TicketStatus.ACTIVE state. To
+ensure security, this transition strictly requires the execution of the generateDynamicQR()
+method, which assigns a valid entry code to the entity.
+Figure 6: Seat Lifecycle Statechart Diagram
+2.Revocation and Cancellation
+While active, a ticket can be safely revoked and moved to the terminal
+TicketStatus.CANCELLED state through two specific domain-level business rules. First,
+a standard RegisteredFan can invalidate their ticket if the requestRefund(ticketId) method
+evaluates successfully and returns boolean (true). Second, a privileged
+SeasonTicketHolder can revoke their original ticket by executing the
+transferTicketRight(matchId, recipientTckn) method, which also must return boolean
+(true) to finalize the cancellation.
+3.Validation and Completion
+The ultimate fulfillment of a ticket's purpose occurs at the venue. When the ticket is
+successfully scanned at the stadium turnstile, it transitions to the TicketStatus.USED
+state. Because this is a terminal state, the system securely prevents any subsequent entry
+attempts, refund requests, or transfer operations using the same QR code.
+Figure 6: Ticket Lifecycle Statechart Diagram
+5 .Activity Diagrams
+Match Ticket Purchase
+This activity diagram employs UML swimlanes to map the sequential workflow of a
+ticket purchase across the system's strict four-tier architecture. It explicitly illustrates how
+responsibility is handed off between different layers to ensure modularity and data
+integrity.
+1. Request Orchestration and Concurrency Control
+The process originates in the Presentation Layer via the
+TicketController.purchaseTicket(matchId, seatId, paymentData) method and is
+immediately delegated to the Application Layer's TicketPurchaseService for
+orchestration. After fetching the seat from the InMemorySeatRepository, the system
+executes a vital concurrency control mechanism crossing two layers. First, it enforces the
+business rule in the Domain Layer by executing Seat.lock(minutes). Immediately after, it
+persists this temporary hold in the Infrastructure Layer by calling updateStatus(seatId,
+SeatStatus.LOCKED), effectively preventing double-booking during the checkout phase.
+2.Payment Authorization and Success Flow
+The workflow reaches a critical decision node upon evaluating the result of
+PaymentGatewayAPI.authorize3DSecure(paymentData). If the payment is authorized
+(true), the system finalizes the sale through a synchronized dual-layer update. The
+Domain Layer executes Seat.markAsSold(), and the Infrastructure Layer solidifies this by
+calling updateStatus(seatId, SeatStatus.SOLD). Following the seat finalization, a new
+Ticket() is instantiated and secured via the generateDynamicQR() domain method. The
+ticket is persisted using InMemoryTicketRepository.save(ticket), culminating in the
+Presentation Layer returning a Success Response to the user.
+3.Rollback Mechanism (Failure Flow)
+The diagram also models the system's resilience through an alternative rollback branch. If
+the payment authorization fails (false), the system must prevent inventory from being
+permanently locked. The flow directs the Infrastructure Layer to immediately execute
+updateStatus(seatId, SeatStatus.EMPTY). This critical rollback safely releases the seat
+back to the public pool. Finally, the Presentation Layer terminates the process by
+returning a Failed Response, ensuring robust error handling and system consistency.
+Activity Diagram: Ticket Purchase
+TicketController.purchaseTicket
+(matchId, seatId, paymentData)
+Return Success Response
+Return Failed Response
+TicketPurchaseService.processPurchase
+(userId, matchId, seatId, paymentData)
+InMemorySeatRepository.findById(seatId)
+InMemorySeatRepository.updateStatus
+(seatId, SeatStatus.LOCKED)
+PaymentGatewayAPI.authorize3DSecure
+(paymentData)
+Payment Authorized?
+true false
+InMemorySeatRepository.updateStatus
+(seatId, SeatStatus.SOLD)
+InMemoryTicketRepository.save(ticket)
+InMemorySeatRepository.updateStatus
+(seatId, SeatStatus.EMPTY)
+Rollback Mechanism
+Seat.lock(minutes)
+Seat.markAsSold()
+new Ticket()
+Ticket.generateDynamicQR()
+Presentation Layer Application Layer Infrastructure Layer Domain Layer
+Figure 7: Ticket Purchase Activity Diagram
+5.2 Activity Diagram Description: Ticket Cancellation
+This activity diagram utilizes UML swimlanes to meticulously map the ticket cancellation
+workflow across the system's four-tier architecture. It highlights the strict separation of
+concerns, explicitly showing how the system hands off execution between controllers,
+services, repositories, and domain entities.
+1.Request Orchestration and Data Retrieval
+The workflow initiates in the Presentation Layer when a user triggers the
+TicketController.cancelTicket(ticketId) method. Acting as a routing mechanism, the
+controller delegates the operation to the Application Layer's RefundService via the
+processRefund(ticketId) method. Before evaluating any logic, the service crosses into the
+Infrastructure Layer to construct the necessary data context. It achieves this by invoking
+findById(ticketId) on the InMemoryTicketRepository and findById(userId) on the
+InMemoryUserRepository.
+4-Rejection Flow and Policy Enforcement
+The diagram also clearly models the alternative flow for policy violations. If the 24-
+hour refund condition is not met (the false branch), the system halts the operation
+immediately. The flow bypasses all external API calls and repository updates, routing
+directly back to the Presentation Layer. The controller then safely terminates the
+process by returning a Failed Response, ensuring that invalid cancellation attempts are
+intercepted without altering the system's state
+2.Domain Delegation and Core Business Rules
+Following data retrieval, the flow shifts into the Domain Layer to evaluate the core
+business rule. Adhering to Domain-Driven Design principles, the application service
+does not calculate the 24-hour policy itself; instead, it delegates this responsibility by
+executing RegisteredFan.requestRefund(ticketId). This execution leads to a critical
+decision node that evaluates whether the refund request is approved or denied based on
+the entity's internal logic.
+3.Approval Flow and Inventory Release
+If the refund is approved (the true branch), the workflow re-enters the Infrastructure
+Layer to process the external financial transaction via
+PaymentGatewayAPI.processRefund(transactionId). Subsequently, the Domain Layer
+updates the ticket's state to the TicketStatus.CANCELLED enumeration. The system
+then persists this mutation using InMemoryTicketRepository.save(ticket). Crucially, to
+maintain the accuracy of the stadium capacity, the system executes a final infrastructure
+call to InMemorySeatRepository.updateStatus(ticket.seatId, SeatStatus.EMPTY). This
+explicitly releases the seat back to the public pool before the Presentation Layer
+concludes the process by returning a Success Response.
+Figure 8: Ticket Cancellation Activity Diagram
+6.Overall System Design Description
+The proposed system is engineered using a robust N-Tier Layered Architecture, a design
+choice that promotes strict separation of concerns, modularity, and high maintainability.
+The system is logically partitioned into four primary layers, each with a dedicated
+responsibility in the ticket lifecycle:
+Presentation Layer (Controllers):
+Acting as the entry point for all client interactions, this layer consists of the
+TicketController and MatchController. These components manage incoming requests from
+fans and administrators, such as ticket purchases, transfers, and match creation, ensuring
+that user inputs are captured and routed without containing any business logic.
+Application Layer (Services):
+This layer serves as the orchestrator of the system’s business workflows. Specialized
+services including the TicketPurchaseService, RefundService, TicketTransferService, and
+SeasonTicketService mediate between the presentation and domain layers. They manage
+the complex logic of coordinating between different repositories and external APIs to
+fulfill specific use cases, such as validating a refund request or executing a season pass
+purchase.
+Domain Layer (Entities):
+At the heart of the system lies the Domain Layer, which contains the core entities—User,
+Match, Seat, Ticket, and SeasonPass. This layer encapsulates the fundamental business
+rules and maintains state consistency through the use of strictly defined Enums like
+SeatStatus and TicketStatus. Crucial logic, such as the eligibility for a refund (24-hour
+rule), is delegated to these domain entities to ensure a "Rich Domain Model"
+.
+Infrastructure Layer (Persistence & API):
+This layer provides technical capabilities and data persistence. It utilizes In-Memory
+Repositories (e.g., InMemorySeatRepository) to simulate high-speed data access required
+for real-time ticket sales. Additionally, the PaymentGatewayAPI handles external financial
+authorizations, ensuring that system states are only updated upon successful transaction
+verification.
+System Interaction and Integrity:
+The integrity of the design is maintained through a consistent interaction flow. For
+instance, in the ticket purchase workflow, a request flows from the TicketController to
+the TicketPurchaseService, which then locks the corresponding Seat entity to prevent
+concurrency issues (double-booking) before attempting payment authorization. If a
+transaction fails, a "rollback" mechanism ensures the seat is released back to the
+EMPTY state, preserving the accuracy of the stadium inventory. This holistic alignment
+across all diagrams ensures that the system is not only theoretically sound but also ready
+for a scalable implementation

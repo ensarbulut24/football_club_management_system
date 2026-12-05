@@ -1,0 +1,28 @@
+# Compiled output
+bin/
+out/
+target/
+build/
+*.class
+
+# Eclipse
+.project
+.classpath
+.settings/
+.metadata/
+.factorypath
+
+# IntelliJ / VS Code
+.idea/
+*.iml
+.vscode/
+
+# Logs & packages
+*.log
+*.jar
+!lib/*.jar
+hs_err_pid*
+
+# OS
+.DS_Store
+Thumbs.db
